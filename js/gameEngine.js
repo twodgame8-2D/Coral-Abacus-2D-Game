@@ -31,6 +31,8 @@
       this.activeAbacus = null;
       this.levelElapsed = 0;
       this.introTime = 0;
+      this.stateTime = 0;
+      this.restartConfirmTimer = 0;
       this.victorySeqTimer = 0;
       this.pendingVictoryState = null; // 'LEVEL_COMPLETE' | 'VICTORY'
       this.globalTime = 0;
@@ -39,6 +41,8 @@
 
       this._bindUIEvents();
       this.stateManager.onChange((next, prev, payload) => {
+        this.stateTime = 0;
+        this.restartConfirmTimer = 0;
         this.uiManager.syncForState(next, payload);
         this._onStateMusic(next);
       });
@@ -132,8 +136,12 @@
       this.player.reset(this.currentLevel.playerSpawn.x, this.currentLevel.playerSpawn.y);
       this.activeAbacus = null;
       this.levelElapsed = 0;
+      this.restartConfirmTimer = 0;
       this.victorySeqTimer = 0;
       this.pendingVictoryState = null;
+      if (typeof this.inputManager.clearAll === 'function') {
+        this.inputManager.clearAll();
+      }
 
       if (showIntroCard) {
         this.stateManager.setState(GAME_STATES.LEVEL_INTRO, { level: this.currentLevel, force: true });
@@ -153,6 +161,10 @@
 
     update(dt) {
       this.globalTime += dt;
+      this.stateTime += dt;
+      if (this.restartConfirmTimer > 0) {
+        this.restartConfirmTimer = Math.max(0, this.restartConfirmTimer - dt);
+      }
       this.animationManager.update(dt);
 
       const st = this.stateManager.getState();
@@ -163,7 +175,7 @@
       }
 
       if (st === GAME_STATES.LEVEL_INTRO) {
-        if (this.inputManager.wasAnyPressed(['Enter', 'Space'])) {
+        if (this.stateTime >= 0.35 && this.inputManager.wasAnyPressed(['Enter', 'Space'])) {
           this.stateManager.setState(GAME_STATES.PLAYING);
         }
         return;
@@ -176,14 +188,14 @@
         return;
       }
 
-      if (st === GAME_STATES.LEVEL_COMPLETE && this.inputManager.wasAnyPressed(['Enter', 'Space'])) {
+      if (st === GAME_STATES.LEVEL_COMPLETE && this.stateTime >= 0.45 && this.inputManager.wasAnyPressed(['Enter', 'Space'])) {
         if (this.currentLevel && this.currentLevel.id < 5) {
           this.startLevelIntro(this.currentLevel.id + 1);
         }
         return;
       }
 
-      if (st === GAME_STATES.GAME_OVER && this.inputManager.wasAnyPressed(['Enter', 'r'])) {
+      if (st === GAME_STATES.GAME_OVER && this.stateTime >= 0.5 && this.inputManager.wasAnyPressed(['Enter', 'r'])) {
         if (this.currentLevel) {
           this.loadAndStartLevel(this.currentLevel.id, false);
         }
@@ -218,8 +230,19 @@
         this.uiManager.syncAudioControls();
       }
       if (this.inputManager.wasPressed('r')) {
-        this.loadAndStartLevel(this.currentLevel.id, false);
-        return;
+        // Require double-tap R within 1.5s so an accidental slip from E/W never restarts mid-puzzle
+        if (this.restartConfirmTimer > 0) {
+          this.restartConfirmTimer = 0;
+          this.loadAndStartLevel(this.currentLevel.id, false);
+          return;
+        }
+        this.restartConfirmTimer = 1.5;
+        this.animationManager.spawnFloatingText(
+          this.player.x + this.player.w * 0.5,
+          this.player.y - 24,
+          'Press R again to restart',
+          '#fde047'
+        );
       }
 
       if (st === GAME_STATES.PLAYING && this.inputManager.wasPressed('Escape')) {
@@ -367,7 +390,7 @@
 
     _updateIntro(dt) {
       this.introTime += dt;
-      if (this.inputManager.wasAnyPressed(['Space', 'Escape', 'Enter'])) {
+      if (this.introTime >= 0.3 && this.inputManager.wasAnyPressed(['Space', 'Escape', 'Enter'])) {
         this.finishIntro();
         return;
       }

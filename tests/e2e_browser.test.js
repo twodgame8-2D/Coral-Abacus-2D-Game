@@ -283,6 +283,35 @@ test('End-to-end live browser verification across Intro, Menus, all 5 Levels, Sa
     await new Promise((r) => setTimeout(r, 80));
     assert.equal(await client.evalJS(`window.coralAbacusApp.audioManager.muted`), false);
 
+    // Regression check: clicking HUD mute blurs button so Enter never triggers HUD restart,
+    // and single-tap R requires a second R press to restart (prevents accidental restarts mid-game)
+    await client.evalJS(`(() => {
+      document.getElementById('btn-hud-mute').click();
+      window.coralAbacusApp.player.x = 220;
+    })()`);
+    assert.equal(await client.evalJS(`document.activeElement === document.body`), true);
+    await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter' });
+    await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter' });
+    await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'r', code: 'KeyR' });
+    await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'r', code: 'KeyR' });
+    await new Promise((r) => setTimeout(r, 120));
+    const afterSingleTap = await client.evalJS(`({
+      x: window.coralAbacusApp.player.x,
+      confirmTimer: window.coralAbacusApp.restartConfirmTimer
+    })`);
+    assert.ok(afterSingleTap.x >= 210, `Single R or Enter unexpectedly restarted player to x=${afterSingleTap.x}`);
+    assert.ok(afterSingleTap.confirmTimer > 0, 'First R tap should arm restartConfirmTimer');
+
+    // Second R tap within 1.5s performs the confirmed restart
+    await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'r', code: 'KeyR' });
+    await client.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'r', code: 'KeyR' });
+    await new Promise((r) => setTimeout(r, 120));
+    const afterDoubleTapX = await client.evalJS(`window.coralAbacusApp.player.x`);
+    assert.equal(afterDoubleTapX, 64, 'Confirmed double-tap R should reset player to Level 2 spawn');
+
+    // Restore mute off
+    await client.evalJS(`document.getElementById('btn-hud-mute').click()`);
+
     // Check zero runtime exceptions and zero failed HTTP requests
     const runtimeErrors = client.events.filter((e) => e.method === 'Runtime.exceptionThrown');
     const badResponses = client.events.filter(

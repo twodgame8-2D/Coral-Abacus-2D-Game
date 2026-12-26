@@ -57,8 +57,10 @@
 
     _bindEvents() {
       const bindClick = (id, fn) => {
-        if (this._els[id]) {
-          this._els[id].addEventListener('click', () => {
+        const el = this._els[id];
+        if (el) {
+          el.addEventListener('click', () => {
+            if (typeof el.blur === 'function') el.blur();
             this.audioManager.ensureContext();
             fn();
           });
@@ -163,6 +165,15 @@
       this.hideAllScreens();
       this.subScreen = null;
       this.howtoReturnTo = null;
+
+      if (
+        (state === 'PLAYING' || state === 'INTERACTING' || state === 'INTRO') &&
+        typeof document !== 'undefined' &&
+        document.activeElement &&
+        typeof document.activeElement.blur === 'function'
+      ) {
+        document.activeElement.blur();
+      }
 
       if (state === 'INTRO') {
         this._els['intro-overlay'].classList.remove('hidden');

@@ -26,7 +26,7 @@ Deep beneath the ocean lies an ancient bioluminescent coral civilization powered
 | `E` | Open or close nearby Abacus node |
 | `Tab` | Switch Abacus columns while interacting |
 | `Mouse Drag / Click` | Slide Abacus beads smoothly (slow = quiet, fast = loud) |
-| `R` | Restart current chamber |
+| `R` (press twice) | Restart current chamber |
 | `M` | Mute / unmute audio |
 | `ESC` | Pause game or step back from Abacus |
 

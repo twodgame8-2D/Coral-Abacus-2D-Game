@@ -227,3 +227,25 @@ test('AbacusNode RESET and CLOSE panel buttons and AudioManager volume clamping 
   assert.equal(node.columns[0].currentSum, 0);
   assert.equal(node.solved, false);
 });
+
+test('InputManager ignores modifier chords and repeated keydown for single-press actions', () => {
+  const { InputManager } = require('../js/inputManager');
+  const im = new InputManager(null, 1280, 720);
+
+  // Ctrl+R must not trigger in-game 'r'
+  im._handleKeyDown({ key: 'r', ctrlKey: true, metaKey: false, altKey: false, repeat: false, preventDefault: () => {} });
+  assert.equal(im.wasPressed('r'), false);
+
+  // First non-repeat press sets justPressed
+  im._handleKeyDown({ key: 'r', ctrlKey: false, metaKey: false, altKey: false, repeat: false, preventDefault: () => {} });
+  assert.equal(im.wasPressed('r'), true);
+  im.endFrame();
+
+  // Held auto-repeat must NOT re-trigger justPressed
+  im._handleKeyDown({ key: 'r', ctrlKey: false, metaKey: false, altKey: false, repeat: true, preventDefault: () => {} });
+  assert.equal(im.wasPressed('r'), false);
+
+  im.clearAll();
+  assert.equal(im.isDown('r'), false);
+  im.destroy();
+});

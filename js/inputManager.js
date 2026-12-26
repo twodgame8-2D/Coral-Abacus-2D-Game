@@ -66,11 +66,17 @@
     }
 
     _handleKeyDown(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       const code = this._normalizeKey(e);
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Tab'].includes(code)) {
         e.preventDefault();
+      } else if (code === 'Enter') {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+          e.preventDefault();
+        }
       }
-      if (!this.keys.has(code)) {
+      if (!e.repeat && !this.keys.has(code)) {
         this.justPressed.add(code);
       }
       this.keys.add(code);
@@ -81,10 +87,16 @@
       this.keys.delete(code);
     }
 
-    _handleBlur() {
+    clearAll() {
       this.keys.clear();
       this.justPressed.clear();
       this.pointer.down = false;
+      this.pointer.justDown = false;
+      this.pointer.justUp = false;
+    }
+
+    _handleBlur() {
+      this.clearAll();
     }
 
     _toCanvasCoords(e) {
