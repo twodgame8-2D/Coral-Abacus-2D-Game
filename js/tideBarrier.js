@@ -17,11 +17,11 @@
       this.w = config.w || 28;
       this.maxH = config.h || 110;
 
-      this.openDuration = config.openDuration || 3.4;
-      this.warnDuration = config.warnDuration || 1.6;
-      this.growDuration = config.growDuration || 0.7;
-      this.closedDuration = config.closedDuration || 2.8;
-      this.retractDuration = config.retractDuration || 0.7;
+      this.openDuration = config.openDuration || 4.0;
+      this.warnDuration = config.warnDuration || 1.3;
+      this.growDuration = config.growDuration || 0.45;
+      this.closedDuration = config.closedDuration || 1.4;
+      this.retractDuration = config.retractDuration || 0.45;
 
       this.cycleLength = this.openDuration + this.warnDuration + this.growDuration + this.closedDuration + this.retractDuration;
       this.timer = config.phaseOffset ? (config.phaseOffset % this.cycleLength) : 0;

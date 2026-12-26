@@ -87,32 +87,32 @@
         this.investigateTarget = { x: pc.x - this.w * 0.5, y: this.y };
         this.facing = dx >= 0 ? 1 : -1;
       } else {
-        this.suspicion = Math.max(0, this.suspicion - 19 * dt);
+        this.suspicion = Math.max(0, this.suspicion - 30 * dt);
       }
 
       // State transitions
-      if (this.suspicion >= 95 || (canSeePlayer && this.suspicion >= 72)) {
+      if (this.suspicion >= 95 || (canSeePlayer && this.suspicion >= 76)) {
         this.state = SENTRY_STATES.ALERT;
-        this.stateTimer = 3.2;
+        this.stateTimer = 2.0;
       } else if (this.state === SENTRY_STATES.ALERT) {
         if (!canSeePlayer && !canHearPlayer) {
           this.stateTimer -= dt;
           if (this.stateTimer <= 0) {
             this.state = SENTRY_STATES.INVESTIGATING;
-            this.stateTimer = 2.6;
+            this.stateTimer = 1.6;
           }
         } else {
-          this.stateTimer = 3.2;
+          this.stateTimer = 2.0;
         }
       } else if (this.suspicion >= 55 && this.investigateTarget) {
         if (this.state !== SENTRY_STATES.INVESTIGATING) {
           this.state = SENTRY_STATES.INVESTIGATING;
-          this.stateTimer = 3.0;
+          this.stateTimer = 1.6;
         }
       } else if (this.suspicion >= 24) {
         if (this.state === SENTRY_STATES.PATROL || this.state === SENTRY_STATES.IDLE || this.state === SENTRY_STATES.RETURN) {
           this.state = SENTRY_STATES.SUSPICIOUS;
-          this.stateTimer = 1.4;
+          this.stateTimer = 1.0;
         }
       } else if (this.state === SENTRY_STATES.SUSPICIOUS || this.state === SENTRY_STATES.INVESTIGATING) {
         this.stateTimer -= dt;
@@ -212,7 +212,7 @@
       if (dist <= 5) {
         this.waypointIdx = (this.waypointIdx + 1) % this.waypoints.length;
         this.state = SENTRY_STATES.IDLE;
-        this.stateTimer = 0.75;
+        this.stateTimer = 0.4;
         return;
       }
       if (Math.abs(dx) > 1) this.facing = dx > 0 ? 1 : -1;

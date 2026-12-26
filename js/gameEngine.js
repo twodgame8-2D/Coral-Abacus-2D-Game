@@ -379,11 +379,11 @@
 
       if (this.currentLevel.id === 5) {
         this.audioManager.playSfx('victory');
-        this.victorySeqTimer = 2.6;
+        this.victorySeqTimer = 2.2;
         this.pendingVictoryState = GAME_STATES.VICTORY;
       } else {
         this.audioManager.playSfx('level_complete');
-        this.victorySeqTimer = 1.4;
+        this.victorySeqTimer = 0.85;
         this.pendingVictoryState = GAME_STATES.LEVEL_COMPLETE;
       }
     }

@@ -114,32 +114,33 @@
         { x: 150, y: 540, w: 78, h: 96 },
         { x: 600, y: 540, w: 84, h: 96 },
         { x: 1080, y: 540, w: 78, h: 96 },
-        { x: 350, y: 368, w: 76, h: 92 }
+        { x: 340, y: 368, w: 76, h: 92 },
+        { x: 960, y: 368, w: 76, h: 92 }
       ],
       noisyZones: [],
       currents: [],
       barriers: [
-        { id: 'l2_b1', x: 480, y: 526, w: 28, h: 110, openDuration: 3.6, warnDuration: 1.6, closedDuration: 2.5, phaseOffset: 0 },
-        { id: 'l2_b2', x: 780, y: 526, w: 28, h: 110, openDuration: 3.6, warnDuration: 1.6, closedDuration: 2.5, phaseOffset: 3.8 }
+        { id: 'l2_b1', x: 480, y: 526, w: 28, h: 110, openDuration: 4.2, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 0 },
+        { id: 'l2_b2', x: 780, y: 526, w: 28, h: 110, openDuration: 4.2, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 3.4 }
       ],
       sentries: [
         {
           id: 'l2_s1',
-          waypoints: [{ x: 310, y: 590 }, { x: 920, y: 590 }],
-          patrolSpeed: 76,
-          alertSpeed: 142,
-          visionRange: 215,
-          hearingRange: 245,
-          sensitivity: 1.0
+          waypoints: [{ x: 310, y: 590 }, { x: 900, y: 590 }],
+          patrolSpeed: 88,
+          alertSpeed: 150,
+          visionRange: 190,
+          hearingRange: 210,
+          sensitivity: 0.9
         },
         {
           id: 'l2_s2',
-          waypoints: [{ x: 760, y: 414 }, { x: 1020, y: 414 }],
-          patrolSpeed: 68,
-          alertSpeed: 135,
-          visionRange: 195,
-          hearingRange: 230,
-          sensitivity: 0.95
+          waypoints: [{ x: 740, y: 414 }, { x: 925, y: 414 }],
+          patrolSpeed: 76,
+          alertSpeed: 140,
+          visionRange: 165,
+          hearingRange: 185,
+          sensitivity: 0.85
         }
       ],
       abacusNodes: [
@@ -211,32 +212,32 @@
       ],
       noisyZones: [],
       currents: [
-        { id: 'c3_1', x: 405, y: 370, w: 90, h: 80, vx: 135, vy: -15, cycleOn: 4.5, cycleOff: 3.0, phaseOffset: 0 },
-        { id: 'c3_2', x: 570, y: 210, w: 260, h: 80, vx: 145, vy: -18, cycleOn: 4.5, cycleOff: 3.0, phaseOffset: 1.5 }
+        { id: 'c3_1', x: 405, y: 370, w: 90, h: 80, vx: 195, vy: -15, cycleOn: 5.5, cycleOff: 1.6, phaseOffset: 0 },
+        { id: 'c3_2', x: 570, y: 210, w: 260, h: 80, vx: 205, vy: -18, cycleOn: 5.5, cycleOff: 1.6, phaseOffset: 1.0 }
       ],
       barriers: [
-        { id: 'l3_b1', x: 615, y: 526, w: 28, h: 110, openDuration: 3.2, warnDuration: 1.5, closedDuration: 2.6, phaseOffset: 0 },
-        { id: 'l3_b2', x: 780, y: 340, w: 28, h: 110, openDuration: 3.0, warnDuration: 1.5, closedDuration: 2.6, phaseOffset: 2.5 },
-        { id: 'l3_b3', x: 960, y: 180, w: 28, h: 110, openDuration: 3.4, warnDuration: 1.4, closedDuration: 2.4, phaseOffset: 1.2 }
+        { id: 'l3_b1', x: 615, y: 526, w: 28, h: 110, openDuration: 4.0, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 0 },
+        { id: 'l3_b2', x: 780, y: 340, w: 28, h: 110, openDuration: 4.0, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 2.5 },
+        { id: 'l3_b3', x: 960, y: 180, w: 28, h: 110, openDuration: 4.0, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 1.2 }
       ],
       sentries: [
         {
           id: 'l3_s1',
-          waypoints: [{ x: 260, y: 590 }, { x: 1060, y: 590 }],
-          patrolSpeed: 84,
-          alertSpeed: 150,
-          visionRange: 225,
-          hearingRange: 255,
-          sensitivity: 1.05
+          waypoints: [{ x: 260, y: 590 }, { x: 1040, y: 590 }],
+          patrolSpeed: 94,
+          alertSpeed: 155,
+          visionRange: 200,
+          hearingRange: 220,
+          sensitivity: 0.95
         },
         {
           id: 'l3_s2',
           waypoints: [{ x: 480, y: 404 }, { x: 740, y: 404 }],
-          patrolSpeed: 72,
-          alertSpeed: 140,
-          visionRange: 200,
-          hearingRange: 240,
-          sensitivity: 1.0
+          patrolSpeed: 82,
+          alertSpeed: 145,
+          visionRange: 180,
+          hearingRange: 205,
+          sensitivity: 0.95
         }
       ],
       abacusNodes: [
@@ -313,8 +314,10 @@
         { x: 910, y: 310, w: 44, h: 160 }
       ],
       hidingAreas: [
+        { x: 210, y: 540, w: 76, h: 96 },
         { x: 510, y: 540, w: 80, h: 96 },
         { x: 700, y: 540, w: 80, h: 96 },
+        { x: 980, y: 540, w: 76, h: 96 },
         { x: 100, y: 378, w: 78, h: 92 },
         { x: 1090, y: 378, w: 78, h: 92 }
       ],
@@ -326,37 +329,37 @@
       ],
       currents: [],
       barriers: [
-        { id: 'l4_b1', x: 380, y: 526, w: 28, h: 110, openDuration: 2.8, warnDuration: 1.5, closedDuration: 2.6, phaseOffset: 0 },
-        { id: 'l4_b2', x: 870, y: 526, w: 28, h: 110, openDuration: 2.8, warnDuration: 1.5, closedDuration: 2.6, phaseOffset: 3.1 },
-        { id: 'l4_b3', x: 460, y: 200, w: 28, h: 110, openDuration: 3.0, warnDuration: 1.4, closedDuration: 2.4, phaseOffset: 1.5 }
+        { id: 'l4_b1', x: 380, y: 526, w: 28, h: 110, openDuration: 3.8, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 0 },
+        { id: 'l4_b2', x: 870, y: 526, w: 28, h: 110, openDuration: 3.8, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 3.1 },
+        { id: 'l4_b3', x: 460, y: 200, w: 28, h: 110, openDuration: 3.8, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 1.5 }
       ],
       sentries: [
         {
           id: 'l4_s1',
-          waypoints: [{ x: 160, y: 590 }, { x: 560, y: 590 }],
-          patrolSpeed: 88,
-          alertSpeed: 154,
-          visionRange: 230,
-          hearingRange: 280,
-          sensitivity: 1.15
+          waypoints: [{ x: 180, y: 590 }, { x: 540, y: 590 }],
+          patrolSpeed: 96,
+          alertSpeed: 160,
+          visionRange: 205,
+          hearingRange: 235,
+          sensitivity: 1.05
         },
         {
           id: 'l4_s2',
-          waypoints: [{ x: 700, y: 590 }, { x: 1080, y: 590 }],
-          patrolSpeed: 90,
-          alertSpeed: 154,
-          visionRange: 230,
-          hearingRange: 280,
-          sensitivity: 1.15
+          waypoints: [{ x: 710, y: 590 }, { x: 1050, y: 590 }],
+          patrolSpeed: 96,
+          alertSpeed: 160,
+          visionRange: 205,
+          hearingRange: 235,
+          sensitivity: 1.05
         },
         {
           id: 'l4_s3',
-          waypoints: [{ x: 220, y: 264 }, { x: 490, y: 264 }],
-          patrolSpeed: 76,
-          alertSpeed: 145,
-          visionRange: 210,
-          hearingRange: 270,
-          sensitivity: 1.1
+          waypoints: [{ x: 260, y: 264 }, { x: 490, y: 264 }],
+          patrolSpeed: 84,
+          alertSpeed: 150,
+          visionRange: 190,
+          hearingRange: 225,
+          sensitivity: 1.0
         }
       ],
       abacusNodes: [
@@ -458,51 +461,51 @@
         { x: 810, y: 620, w: 150, h: 16 }
       ],
       currents: [
-        { id: 'c5_1', x: 375, y: 220, w: 95, h: 85, vx: 130, vy: -10, cycleOn: 4.0, cycleOff: 3.0, phaseOffset: 0 },
-        { id: 'c5_2', x: 815, y: 220, w: 95, h: 85, vx: -130, vy: -10, cycleOn: 4.0, cycleOff: 3.0, phaseOffset: 1.5 }
+        { id: 'c5_1', x: 375, y: 220, w: 95, h: 85, vx: 185, vy: -10, cycleOn: 5.0, cycleOff: 1.6, phaseOffset: 0 },
+        { id: 'c5_2', x: 815, y: 220, w: 95, h: 85, vx: -185, vy: -10, cycleOn: 5.0, cycleOff: 1.6, phaseOffset: 1.2 }
       ],
       barriers: [
-        { id: 'l5_b1', x: 380, y: 526, w: 28, h: 110, openDuration: 2.7, warnDuration: 1.5, closedDuration: 2.5, phaseOffset: 0 },
-        { id: 'l5_b2', x: 870, y: 526, w: 28, h: 110, openDuration: 2.7, warnDuration: 1.5, closedDuration: 2.5, phaseOffset: 2.9 },
-        { id: 'l5_b3', x: 508, y: 240, w: 28, h: 110, openDuration: 3.0, warnDuration: 1.4, closedDuration: 2.3, phaseOffset: 1.4 },
-        { id: 'l5_b4', x: 694, y: 240, w: 28, h: 110, openDuration: 3.0, warnDuration: 1.4, closedDuration: 2.3, phaseOffset: 4.0 }
+        { id: 'l5_b1', x: 380, y: 526, w: 28, h: 110, openDuration: 3.8, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 0 },
+        { id: 'l5_b2', x: 870, y: 526, w: 28, h: 110, openDuration: 3.8, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 2.9 },
+        { id: 'l5_b3', x: 508, y: 240, w: 28, h: 110, openDuration: 3.8, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 1.4 },
+        { id: 'l5_b4', x: 694, y: 240, w: 28, h: 110, openDuration: 3.8, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 4.0 }
       ],
       sentries: [
         {
           id: 'l5_s1',
-          waypoints: [{ x: 160, y: 590 }, { x: 560, y: 590 }],
-          patrolSpeed: 94,
-          alertSpeed: 158,
-          visionRange: 235,
-          hearingRange: 285,
-          sensitivity: 1.18
+          waypoints: [{ x: 180, y: 590 }, { x: 540, y: 590 }],
+          patrolSpeed: 102,
+          alertSpeed: 164,
+          visionRange: 210,
+          hearingRange: 245,
+          sensitivity: 1.1
         },
         {
           id: 'l5_s2',
-          waypoints: [{ x: 700, y: 590 }, { x: 1080, y: 590 }],
-          patrolSpeed: 94,
-          alertSpeed: 158,
-          visionRange: 235,
-          hearingRange: 285,
-          sensitivity: 1.18
+          waypoints: [{ x: 710, y: 590 }, { x: 1060, y: 590 }],
+          patrolSpeed: 102,
+          alertSpeed: 164,
+          visionRange: 210,
+          hearingRange: 245,
+          sensitivity: 1.1
         },
         {
           id: 'l5_s3',
           waypoints: [{ x: 110, y: 424 }, { x: 340, y: 424 }],
-          patrolSpeed: 76,
-          alertSpeed: 145,
-          visionRange: 195,
-          hearingRange: 250,
-          sensitivity: 1.1
+          patrolSpeed: 84,
+          alertSpeed: 150,
+          visionRange: 185,
+          hearingRange: 220,
+          sensitivity: 1.05
         },
         {
           id: 'l5_s4',
           waypoints: [{ x: 910, y: 424 }, { x: 1160, y: 424 }],
-          patrolSpeed: 76,
-          alertSpeed: 145,
-          visionRange: 195,
-          hearingRange: 250,
-          sensitivity: 1.1
+          patrolSpeed: 84,
+          alertSpeed: 150,
+          visionRange: 185,
+          hearingRange: 220,
+          sensitivity: 1.05
         }
       ],
       abacusNodes: [

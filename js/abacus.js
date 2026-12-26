@@ -76,7 +76,7 @@
       const py = player.y + player.h * 0.5;
       const nx = this.x + this.w * 0.5;
       const ny = this.y + this.h * 0.5;
-      return Math.hypot(px - nx, py - ny) <= 86;
+      return Math.hypot(px - nx, py - ny) <= 104;
     }
 
     _packRail(rail) {
@@ -194,7 +194,7 @@
               this.dragging.railIdx === r &&
               this.dragging.beadIdx === b;
             if (!isDragged) {
-              bead.pos += (bead.targetPos - bead.pos) * Math.min(1, dt * 16);
+              bead.pos += (bead.targetPos - bead.pos) * Math.min(1, dt * 24);
             }
           }
         }
@@ -249,6 +249,13 @@
         this.selectedCol = (this.selectedCol + 1) % this.columns.length;
         this.selectedRail = Math.min(this.selectedRail, this.columns[this.selectedCol].rails.length - 1);
         this.selectedBead = 0;
+      }
+      for (let numIdx = 0; numIdx < this.columns.length && numIdx < 4; numIdx += 1) {
+        if (input.wasPressed(String(numIdx + 1))) {
+          this.selectedCol = numIdx;
+          this.selectedRail = Math.min(this.selectedRail, this.columns[this.selectedCol].rails.length - 1);
+          this.selectedBead = 0;
+        }
       }
       if (input.wasAnyPressed(['w', 'ArrowUp'])) {
         this.selectedRail = (this.selectedRail - 1 + railCount) % railCount;
@@ -375,8 +382,8 @@
 
     _emitBeadFeedback(bead, speedIntensity, player, audioManager, animationManager) {
       player.triggerSlideBeadAnim();
-      const baseNoise = bead.resonant ? 24 : this.noisyMechanism ? 18 : 6;
-      const totalNoise = baseNoise + speedIntensity * (bead.resonant ? 20 : 18);
+      const baseNoise = bead.resonant ? 18 : this.noisyMechanism ? 13 : 4;
+      const totalNoise = baseNoise + speedIntensity * (bead.resonant ? 16 : 12);
       player.addNoise(totalNoise, animationManager, totalNoise > 22 ? '#fb7185' : '#fbbf24');
       if (audioManager) {
         audioManager.playSfx('bead_slide', speedIntensity);

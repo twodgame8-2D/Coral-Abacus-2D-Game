@@ -106,8 +106,8 @@
       if (this.slideTimer > 0) this.slideTimer -= dt;
       if (this.startledTimer > 0) this.startledTimer -= dt;
 
-      // Natural noise decay
-      this.noise = Math.max(0, this.noise - 24 * dt);
+      // Natural noise decay (snappy recovery so players don't stall waiting for meter)
+      this.noise = Math.max(0, this.noise - 36 * dt);
       if (this.stepSoundTimer > 0) this.stepSoundTimer -= dt;
 
       if (isInteracting) {
@@ -175,11 +175,11 @@
       const dirX = (moveRight ? 1 : 0) - (moveLeft ? 1 : 0);
       if (dirX !== 0) this.facing = dirX;
 
-      let speed = 190;
+      let speed = 255;
       if (this.isCrouching) {
-        speed = 105;
+        speed = 155;
       } else if (runHeld) {
-        speed = 295;
+        speed = 370;
       }
 
       this.vx = dirX * speed;
@@ -205,7 +205,7 @@
 
       if (this.onLadder) {
         const climbDir = (moveDown ? 1 : 0) - (moveUp ? 1 : 0);
-        this.vy = climbDir * 175;
+        this.vy = climbDir * 250;
         if (moveUp && overlappingLadder && this.y + this.h <= overlappingLadder.y) {
           // Reached top of ladder cleanly onto shelf
           this.y = overlappingLadder.y - this.h;
@@ -214,10 +214,10 @@
           this.onGround = true;
         }
       } else {
-        this.vy = Math.min(460, this.vy + 760 * dt + currentPushY * dt);
+        this.vy = Math.min(480, this.vy + 780 * dt + currentPushY * dt);
         if (moveUp && this.onGround && !this.isCrouching) {
-          // Gentle underwater buoyancy hop for stepping onto low coral ledges
-          this.vy = -265;
+          // Brisk underwater buoyancy hop
+          this.vy = -295;
           this.onGround = false;
         }
       }
