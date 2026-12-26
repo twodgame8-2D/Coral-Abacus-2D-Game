@@ -407,12 +407,12 @@
     {
       id: 5,
       name: 'The Final Ledger',
-      difficulty: 'Very Hard',
+      difficulty: 'Medium-Hard',
       musicTrack: 'level_5',
-      timeLimit: 240,
-      description: 'The Grand Central Reef Sanctum. Balance the four outer Pillar Nodes to unseal and synchronize the Final Master Ledger before time locks!',
+      timeLimit: 300,
+      description: 'The Grand Central Reef Sanctum. Balance the four outer Pillar Nodes to unseal and synchronize the Final Master Ledger!',
       tutorialSteps: [
-        'Balance all 4 outer Pillar Nodes (+25s stability each!) to unseal the Central Final Ledger.'
+        'Balance the 4 outer Pillar Nodes (+25s stability each!) to unseal the Central Final Ledger.'
       ],
       theme: {
         skyTop: '#1285b5',
@@ -443,62 +443,50 @@
         { x: 776, y: 350, w: 44, h: 286 }
       ],
       hidingAreas: [
+        { x: 190, y: 540, w: 76, h: 96 },
         { x: 520, y: 540, w: 80, h: 96 },
         { x: 680, y: 540, w: 80, h: 96 },
+        { x: 1010, y: 540, w: 76, h: 96 },
         { x: 100, y: 378, w: 78, h: 92 },
         { x: 1100, y: 378, w: 78, h: 92 },
         { x: 542, y: 258, w: 60, h: 92 }
       ],
-      noisyZones: [
-        { x: 320, y: 620, w: 150, h: 16 },
-        { x: 810, y: 620, w: 150, h: 16 }
-      ],
+      noisyZones: [],
       currents: [
-        { id: 'c5_1', x: 375, y: 220, w: 95, h: 85, vx: 185, vy: -10, cycleOn: 5.0, cycleOff: 1.6, phaseOffset: 0 },
-        { id: 'c5_2', x: 815, y: 220, w: 95, h: 85, vx: -185, vy: -10, cycleOn: 5.0, cycleOff: 1.6, phaseOffset: 1.2 }
+        { id: 'c5_1', x: 375, y: 220, w: 95, h: 85, vx: 205, vy: -10, cycleOn: 7.0, cycleOff: 1.0, phaseOffset: 0 },
+        { id: 'c5_2', x: 815, y: 220, w: 95, h: 85, vx: -205, vy: -10, cycleOn: 7.0, cycleOff: 1.0, phaseOffset: 0.6 }
       ],
       barriers: [
-        { id: 'l5_b1', x: 380, y: 526, w: 28, h: 110, openDuration: 3.8, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 0 },
-        { id: 'l5_b2', x: 870, y: 526, w: 28, h: 110, openDuration: 3.8, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 2.9 },
-        { id: 'l5_b3', x: 508, y: 240, w: 28, h: 110, openDuration: 3.8, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 1.4 },
-        { id: 'l5_b4', x: 694, y: 240, w: 28, h: 110, openDuration: 3.8, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 4.0 }
+        { id: 'l5_b1', x: 360, y: 526, w: 28, h: 110, openDuration: 5.0, warnDuration: 1.2, closedDuration: 1.0, phaseOffset: 0 },
+        { id: 'l5_b2', x: 885, y: 526, w: 28, h: 110, openDuration: 5.0, warnDuration: 1.2, closedDuration: 1.0, phaseOffset: 2.5 }
       ],
       sentries: [
         {
           id: 'l5_s1',
-          waypoints: [{ x: 180, y: 590 }, { x: 540, y: 590 }],
-          patrolSpeed: 102,
-          alertSpeed: 164,
-          visionRange: 210,
-          hearingRange: 245,
-          sensitivity: 1.1
+          waypoints: [{ x: 300, y: 590 }, { x: 520, y: 590 }],
+          patrolSpeed: 74,
+          alertSpeed: 138,
+          visionRange: 150,
+          hearingRange: 165,
+          sensitivity: 0.8
         },
         {
           id: 'l5_s2',
-          waypoints: [{ x: 710, y: 590 }, { x: 1060, y: 590 }],
-          patrolSpeed: 102,
-          alertSpeed: 164,
-          visionRange: 210,
-          hearingRange: 245,
-          sensitivity: 1.1
+          waypoints: [{ x: 740, y: 590 }, { x: 960, y: 590 }],
+          patrolSpeed: 74,
+          alertSpeed: 138,
+          visionRange: 150,
+          hearingRange: 165,
+          sensitivity: 0.8
         },
         {
           id: 'l5_s3',
-          waypoints: [{ x: 110, y: 424 }, { x: 340, y: 424 }],
-          patrolSpeed: 84,
-          alertSpeed: 150,
-          visionRange: 185,
-          hearingRange: 220,
-          sensitivity: 1.05
-        },
-        {
-          id: 'l5_s4',
-          waypoints: [{ x: 910, y: 424 }, { x: 1160, y: 424 }],
-          patrolSpeed: 84,
-          alertSpeed: 150,
-          visionRange: 185,
-          hearingRange: 220,
-          sensitivity: 1.05
+          waypoints: [{ x: 160, y: 424 }, { x: 330, y: 424 }],
+          patrolSpeed: 68,
+          alertSpeed: 132,
+          visionRange: 140,
+          hearingRange: 155,
+          sensitivity: 0.78
         }
       ],
       abacusNodes: [
@@ -508,9 +496,8 @@
           x: 110,
           y: 562,
           columns: [
-            { label: 'VORTEX', target: 9, rails: [[4], [6], [3], [-2]] },
-            { label: 'KELP', target: 9, rails: [[5], [7], [-3]] },
-            { label: 'SHELL', target: 7, rails: [[3], [8], [2], [-4]] }
+            { label: 'VORTEX', target: 7, rails: [[3], [4], [-1]] },
+            { label: 'KELP', target: 6, rails: [[2], [4], [-2]] }
           ]
         },
         {
@@ -519,9 +506,8 @@
           x: 130,
           y: 226,
           columns: [
-            { label: 'CREST', target: 13, rails: [[6], [5], [4], [-2]] },
-            { label: 'PEARL', target: 10, rails: [[8], [3], [2], [-3]] },
-            { label: 'VENT', target: 6, rails: [[7], [4], [-5]] }
+            { label: 'CREST', target: 8, rails: [[3], [5], [-2]] },
+            { label: 'PEARL', target: 9, rails: [[4], [5], [-1]] }
           ]
         },
         {
@@ -530,9 +516,8 @@
           x: 1080,
           y: 226,
           columns: [
-            { label: 'RAY', target: 12, rails: [[5], [9], [2], [-4]] },
-            { label: 'REEF', target: 10, rails: [[7], [6], [-3]] },
-            { label: 'GOLD', target: 15, rails: [[4], [8], [5], [-2]] }
+            { label: 'RAY', target: 10, rails: [[4], [6], [-2]] },
+            { label: 'GOLD', target: 11, rails: [[5], [6], [-1]] }
           ]
         },
         {
@@ -541,9 +526,8 @@
           x: 1100,
           y: 562,
           columns: [
-            { label: 'DEEP', target: 12, rails: [[6], [7], [2], [-3]] },
-            { label: 'ECHO', target: 11, rails: [[9], [4], [3], [-5]] },
-            { label: 'TIDE', target: 9, rails: [[5], [8], [-4]] }
+            { label: 'DEEP', target: 7, rails: [[2], [5], [-1]] },
+            { label: 'TIDE', target: 9, rails: [[3], [6], [-2]] }
           ]
         },
         {
@@ -552,12 +536,10 @@
           x: 608,
           y: 276,
           requiresSolvedIds: ['l5_n1', 'l5_n2', 'l5_n3', 'l5_n4'],
-          noisyMechanism: true,
           columns: [
-            { label: 'NORTH', target: 13, rails: [[4], [7], [5], [-3]] },
-            { label: 'SOUTH', target: 12, rails: [[6], [8], [2], [-4]] },
-            { label: 'EAST', target: 15, rails: [[5], [9], [3], [-2]], resonantRails: [0] },
-            { label: 'WEST', target: 12, rails: [[7], [6], [4], [-5]] }
+            { label: 'NORTH', target: 8, rails: [[3], [5], [-2]] },
+            { label: 'SOUTH', target: 10, rails: [[4], [6], [-1]] },
+            { label: 'FINAL', target: 11, rails: [[5], [6], [-2]] }
           ]
         }
       ]
