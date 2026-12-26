@@ -171,12 +171,12 @@
     {
       id: 3,
       name: 'The Shifting Shelves',
-      difficulty: 'Medium-Hard',
+      difficulty: 'Medium',
       musicTrack: 'level_3',
       timeLimit: null,
-      description: 'Three interconnected abacus shelves linked by surging ocean currents. Balance the lower shelves first to unlock the Crown Node!',
+      description: 'Three interconnected abacus shelves linked by friendly ocean currents. Balance the Lower and Mid Nodes to unlock the Crown Node!',
       tutorialSteps: [
-        'Periodic ocean current streams boost movement across gaps. Balance Lower and Mid Nodes to unlock the Crown Reef Node.'
+        'Ride the cyan ocean currents across gaps. Balance Lower and Mid Nodes first to unlock the Crown Reef Node!'
       ],
       theme: {
         skyTop: '#1089b8',
@@ -192,11 +192,11 @@
       playerSpawn: { x: 64, y: 570 },
       platforms: [
         { x: 0, y: 636, w: 1280, h: 84 },
-        { x: 40, y: 450, w: 380, h: 24 },
-        { x: 470, y: 450, w: 340, h: 24 },
-        { x: 860, y: 450, w: 380, h: 24 },
-        { x: 260, y: 290, w: 320, h: 24 },
-        { x: 820, y: 290, w: 380, h: 24 }
+        { x: 40, y: 450, w: 385, h: 24 },
+        { x: 450, y: 450, w: 360, h: 24 },
+        { x: 850, y: 450, w: 390, h: 24 },
+        { x: 260, y: 290, w: 340, h: 24 },
+        { x: 800, y: 290, w: 400, h: 24 }
       ],
       ladders: [
         { x: 320, y: 450, w: 44, h: 186 },
@@ -205,39 +205,40 @@
         { x: 850, y: 290, w: 44, h: 160 }
       ],
       hidingAreas: [
-        { x: 430, y: 540, w: 84, h: 96 },
-        { x: 770, y: 540, w: 84, h: 96 },
+        { x: 260, y: 540, w: 78, h: 96 },
+        { x: 730, y: 540, w: 80, h: 96 },
+        { x: 500, y: 358, w: 76, h: 92 },
         { x: 980, y: 358, w: 80, h: 92 },
         { x: 310, y: 198, w: 78, h: 92 }
       ],
       noisyZones: [],
       currents: [
-        { id: 'c3_1', x: 405, y: 370, w: 90, h: 80, vx: 195, vy: -15, cycleOn: 5.5, cycleOff: 1.6, phaseOffset: 0 },
-        { id: 'c3_2', x: 570, y: 210, w: 260, h: 80, vx: 205, vy: -18, cycleOn: 5.5, cycleOff: 1.6, phaseOffset: 1.0 }
+        { id: 'c3_1', x: 400, y: 370, w: 95, h: 80, vx: 210, vy: -15, cycleOn: 7.0, cycleOff: 1.0, phaseOffset: 0 },
+        { id: 'c3_2', x: 575, y: 210, w: 255, h: 80, vx: 220, vy: -18, cycleOn: 7.0, cycleOff: 1.0, phaseOffset: 0.5 }
       ],
       barriers: [
-        { id: 'l3_b1', x: 615, y: 526, w: 28, h: 110, openDuration: 4.0, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 0 },
-        { id: 'l3_b2', x: 780, y: 340, w: 28, h: 110, openDuration: 4.0, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 2.5 },
-        { id: 'l3_b3', x: 960, y: 180, w: 28, h: 110, openDuration: 4.0, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 1.2 }
+        { id: 'l3_b1', x: 615, y: 526, w: 28, h: 110, openDuration: 4.8, warnDuration: 1.2, closedDuration: 1.1, phaseOffset: 0 },
+        { id: 'l3_b2', x: 780, y: 340, w: 28, h: 110, openDuration: 4.8, warnDuration: 1.2, closedDuration: 1.1, phaseOffset: 2.4 },
+        { id: 'l3_b3', x: 940, y: 180, w: 28, h: 110, openDuration: 4.8, warnDuration: 1.2, closedDuration: 1.1, phaseOffset: 1.2 }
       ],
       sentries: [
         {
           id: 'l3_s1',
-          waypoints: [{ x: 260, y: 590 }, { x: 1040, y: 590 }],
-          patrolSpeed: 94,
-          alertSpeed: 155,
-          visionRange: 200,
-          hearingRange: 220,
-          sensitivity: 0.95
+          waypoints: [{ x: 360, y: 590 }, { x: 880, y: 590 }],
+          patrolSpeed: 76,
+          alertSpeed: 140,
+          visionRange: 170,
+          hearingRange: 185,
+          sensitivity: 0.85
         },
         {
           id: 'l3_s2',
-          waypoints: [{ x: 480, y: 404 }, { x: 740, y: 404 }],
-          patrolSpeed: 82,
-          alertSpeed: 145,
-          visionRange: 180,
-          hearingRange: 205,
-          sensitivity: 0.95
+          waypoints: [{ x: 870, y: 404 }, { x: 1120, y: 404 }],
+          patrolSpeed: 74,
+          alertSpeed: 138,
+          visionRange: 165,
+          hearingRange: 185,
+          sensitivity: 0.85
         }
       ],
       abacusNodes: [
@@ -247,9 +248,9 @@
           x: 150,
           y: 562,
           columns: [
-            { label: 'NORTH', target: 9, rails: [[2], [4], [5]] },
-            { label: 'EAST', target: 8, rails: [[3, 3], [2], [4]] },
-            { label: 'STREAM', target: 7, rails: [[1], [5], [6]] }
+            { label: 'NORTH', target: 6, rails: [[2], [4], [3]] },
+            { label: 'EAST', target: 7, rails: [[3], [4], [1]] },
+            { label: 'STREAM', target: 8, rails: [[2], [6], [5]] }
           ]
         },
         {
@@ -258,9 +259,9 @@
           x: 610,
           y: 376,
           columns: [
-            { label: 'SHELF', target: 9, rails: [[3], [5], [4]] },
-            { label: 'FLUX', target: 11, rails: [[2], [6], [3, 3]] },
-            { label: 'GATE', target: 7, rails: [[4], [5], [2]] }
+            { label: 'SHELF', target: 8, rails: [[3], [5], [2]] },
+            { label: 'FLUX', target: 9, rails: [[4], [5], [6]] },
+            { label: 'GATE', target: 7, rails: [[2], [5], [4]] }
           ]
         },
         {
@@ -270,9 +271,9 @@
           y: 216,
           requiresSolvedIds: ['l3_n1', 'l3_n2'],
           columns: [
-            { label: 'ATOLL', target: 12, rails: [[2], [5], [4], [3]] },
-            { label: 'TIDE', target: 10, rails: [[3], [6], [4]] },
-            { label: 'CROWN', target: 13, rails: [[1], [5], [7], [4]] }
+            { label: 'ATOLL', target: 10, rails: [[4], [6], [3]] },
+            { label: 'TIDE', target: 9, rails: [[3], [6], [5]] },
+            { label: 'CROWN', target: 11, rails: [[5], [6], [4]] }
           ]
         }
       ]
