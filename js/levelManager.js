@@ -281,12 +281,12 @@
     {
       id: 4,
       name: 'The Echoing Abyss',
-      difficulty: 'Hard',
+      difficulty: 'Medium',
       musicTrack: 'level_4',
       timeLimit: null,
-      description: 'A deep-sea ruin where amber shell floors amplify footsteps and negative counter-beads offset positive sums.',
+      description: 'A luminous deep-sea ruin with four ancient nodes. Crouch across amber shell strips and watch sentry patrol paths!',
       tutorialSteps: [
-        'Crouch (S or SPACE) across glowing amber shell zones to stay silent! Watch for negative (-2, -3) counter-beads.'
+        'Crouch (S or SPACE) across amber shell strips to stay silent, and use nearby kelp alcoves whenever a sentry swims close!'
       ],
       theme: {
         skyTop: '#165294',
@@ -302,11 +302,11 @@
       playerSpawn: { x: 615, y: 570 },
       platforms: [
         { x: 0, y: 636, w: 1280, h: 84 },
-        { x: 60, y: 470, w: 340, h: 24 },
-        { x: 880, y: 470, w: 340, h: 24 },
+        { x: 60, y: 470, w: 360, h: 24 },
+        { x: 860, y: 470, w: 360, h: 24 },
         { x: 180, y: 310, w: 360, h: 24 },
         { x: 740, y: 310, w: 360, h: 24 },
-        { x: 510, y: 400, w: 260, h: 22, oneWay: true }
+        { x: 460, y: 390, w: 360, h: 22, oneWay: true }
       ],
       ladders: [
         { x: 240, y: 470, w: 44, h: 166 },
@@ -315,52 +315,50 @@
         { x: 910, y: 310, w: 44, h: 160 }
       ],
       hidingAreas: [
-        { x: 210, y: 540, w: 76, h: 96 },
+        { x: 190, y: 540, w: 76, h: 96 },
         { x: 510, y: 540, w: 80, h: 96 },
         { x: 700, y: 540, w: 80, h: 96 },
-        { x: 980, y: 540, w: 76, h: 96 },
+        { x: 1010, y: 540, w: 76, h: 96 },
         { x: 100, y: 378, w: 78, h: 92 },
         { x: 1090, y: 378, w: 78, h: 92 }
       ],
       noisyZones: [
-        { x: 290, y: 620, w: 180, h: 16 },
-        { x: 800, y: 620, w: 180, h: 16 },
-        { x: 400, y: 294, w: 130, h: 16 },
-        { x: 750, y: 294, w: 130, h: 16 }
+        { x: 395, y: 620, w: 100, h: 16 },
+        { x: 790, y: 620, w: 100, h: 16 }
       ],
       currents: [],
       barriers: [
-        { id: 'l4_b1', x: 380, y: 526, w: 28, h: 110, openDuration: 3.8, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 0 },
-        { id: 'l4_b2', x: 870, y: 526, w: 28, h: 110, openDuration: 3.8, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 3.1 },
-        { id: 'l4_b3', x: 460, y: 200, w: 28, h: 110, openDuration: 3.8, warnDuration: 1.2, closedDuration: 1.4, phaseOffset: 1.5 }
+        { id: 'l4_b1', x: 360, y: 526, w: 28, h: 110, openDuration: 4.8, warnDuration: 1.2, closedDuration: 1.1, phaseOffset: 0 },
+        { id: 'l4_b2', x: 880, y: 526, w: 28, h: 110, openDuration: 4.8, warnDuration: 1.2, closedDuration: 1.1, phaseOffset: 2.8 },
+        { id: 'l4_b3', x: 460, y: 200, w: 28, h: 110, openDuration: 4.8, warnDuration: 1.2, closedDuration: 1.1, phaseOffset: 1.4 }
       ],
       sentries: [
         {
           id: 'l4_s1',
-          waypoints: [{ x: 180, y: 590 }, { x: 540, y: 590 }],
-          patrolSpeed: 96,
-          alertSpeed: 160,
-          visionRange: 205,
-          hearingRange: 235,
-          sensitivity: 1.05
+          waypoints: [{ x: 290, y: 590 }, { x: 530, y: 590 }],
+          patrolSpeed: 74,
+          alertSpeed: 138,
+          visionRange: 155,
+          hearingRange: 165,
+          sensitivity: 0.8
         },
         {
           id: 'l4_s2',
-          waypoints: [{ x: 710, y: 590 }, { x: 1050, y: 590 }],
-          patrolSpeed: 96,
-          alertSpeed: 160,
-          visionRange: 205,
-          hearingRange: 235,
-          sensitivity: 1.05
+          waypoints: [{ x: 730, y: 590 }, { x: 950, y: 590 }],
+          patrolSpeed: 74,
+          alertSpeed: 138,
+          visionRange: 155,
+          hearingRange: 165,
+          sensitivity: 0.8
         },
         {
           id: 'l4_s3',
-          waypoints: [{ x: 260, y: 264 }, { x: 490, y: 264 }],
-          patrolSpeed: 84,
-          alertSpeed: 150,
-          visionRange: 190,
-          hearingRange: 225,
-          sensitivity: 1.0
+          waypoints: [{ x: 395, y: 264 }, { x: 505, y: 264 }],
+          patrolSpeed: 68,
+          alertSpeed: 132,
+          visionRange: 140,
+          hearingRange: 155,
+          sensitivity: 0.78
         }
       ],
       abacusNodes: [
@@ -369,11 +367,9 @@
           name: 'Abyss West',
           x: 100,
           y: 562,
-          noisyMechanism: true,
           columns: [
-            { label: 'SILENCE', target: 6, rails: [[4], [5], [3], [-2]], resonantRails: [0] },
-            { label: 'ECHO', target: 8, rails: [[6], [3], [2], [-3]] },
-            { label: 'PULSE', target: 7, rails: [[5], [4], [-2]] }
+            { label: 'SILENCE', target: 6, rails: [[2], [4], [-1]] },
+            { label: 'ECHO', target: 5, rails: [[3], [2], [-2]] }
           ]
         },
         {
@@ -382,9 +378,8 @@
           x: 200,
           y: 236,
           columns: [
-            { label: 'TRENCH', target: 8, rails: [[7], [2], [4], [-3]] },
-            { label: 'RIFT', target: 10, rails: [[5], [6], [1], [-2]] },
-            { label: 'GLOW', target: 7, rails: [[3], [8], [-4]], resonantRails: [1] }
+            { label: 'TRENCH', target: 7, rails: [[3], [4], [-2]] },
+            { label: 'RIFT', target: 8, rails: [[5], [3], [-1]] }
           ]
         },
         {
@@ -393,9 +388,8 @@
           x: 980,
           y: 236,
           columns: [
-            { label: 'SHADOW', target: 10, rails: [[4], [7], [2], [-3]] },
-            { label: 'SONAR', target: 9, rails: [[6], [5], [-2]] },
-            { label: 'ABYSS', target: 12, rails: [[8], [3], [5], [-4]], resonantRails: [0] }
+            { label: 'SHADOW', target: 9, rails: [[4], [5], [-2]] },
+            { label: 'SONAR', target: 6, rails: [[2], [4], [-1]] }
           ]
         },
         {
@@ -403,11 +397,9 @@
           name: 'Abyssal Core',
           x: 1120,
           y: 562,
-          noisyMechanism: true,
           columns: [
-            { label: 'CHORD', target: 12, rails: [[5], [6], [4], [-3]] },
-            { label: 'DEEP', target: 9, rails: [[7], [4], [3], [-2]] },
-            { label: 'SEAL', target: 10, rails: [[9], [2], [4], [-5]] }
+            { label: 'CHORD', target: 8, rails: [[3], [5], [-2]] },
+            { label: 'SEAL', target: 10, rails: [[4], [6], [-2]] }
           ]
         }
       ]
